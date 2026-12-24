@@ -7,6 +7,7 @@ import {
   fakeWebRisk,
   seedLink,
   setLinkStatus,
+  setWorkspaceStatus,
   uniqueHost,
 } from "@strand/core/testing";
 import { describe, expect, it } from "vitest";
@@ -370,6 +371,47 @@ interface RateLimitedBody {
 async function createMany(b: Browser, count: number) {
   for (let i = 0; i < count; i++) await created(b, { destination: destination() });
 }
+
+describe("a suspended Workspace", () => {
+  /** Has one Link from before its suspension. */
+  async function suspended() {
+    const b = browser();
+    const owner = person();
+    await b.signIn(owner);
+    const link = await created(b, { destination: destination() });
+    const me = await (await b.fetch("/api/me")).json<{ workspace: { id: string } }>();
+    await setWorkspaceStatus(env.DB, me.workspace.id, "suspended");
+    return { b, owner, link };
+  }
+
+  it("can sign in again and see its status and Links", async () => {
+    const { b, owner, link } = await suspended();
+    b.cookies.clear();
+    await b.signIn(owner);
+
+    const me = await b.fetch("/api/me");
+    expect(me.status).toBe(200);
+    expect(await me.json()).toMatchObject({ workspace: { status: "suspended" } });
+    const page = await (await b.fetch("/api/links")).json<{ links: LinkBody[] }>();
+    expect(page.links).toEqual([link]);
+  });
+
+  it.each([
+    ["a valid Link", {}],
+    ["a slug that is also invalid", { slug: "not a slug" }],
+  ])("can't create %s", async (_, extra) => {
+    const { b, link } = await suspended();
+    const lookups = b.webRisk.lookups().length;
+
+    const response = await create(b, { destination: destination(), ...extra });
+
+    expect(response.status).toBe(403);
+    expect((await response.json<ErrorBody>()).error.code).toBe("workspace_suspended");
+    expect(b.webRisk.lookups()).toHaveLength(lookups);
+    const page = await (await b.fetch("/api/links")).json<{ links: LinkBody[] }>();
+    expect(page.links).toEqual([link]);
+  });
+});
 
 describe("the New Workspace rate limit", () => {
   it("refuses the 21st Link in an hour until the first one is an hour old", async () => {

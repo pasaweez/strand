@@ -35,6 +35,8 @@ const en = {
     nav: "App",
     skip: "Skip to content",
     toggle: "Show or hide the menu",
+    suspended:
+      "This Workspace is suspended. You can still see your links, but you can't create new ones.",
     links: "Links",
     profile: "Profile",
     plans: {
@@ -85,6 +87,7 @@ const en = {
     isLive: " is live.",
     back: "Back to links",
     errors: {
+      workspace_suspended: "This Workspace is suspended, so it can't create links.",
       invalid_destination:
         "Enter a full web address that starts with http:// or https://. It can't be another Strand link.",
       slug_invalid: {

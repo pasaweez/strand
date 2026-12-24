@@ -25,6 +25,7 @@ const createLinkBody = validator("json", (value, c) => {
 // The HTTP status and English message for each refusal. The client shows its
 // own message for each code in the user's language.
 const REFUSALS = {
+  workspace_suspended: [403, "This Workspace is suspended, so it can't create links."],
   invalid_destination: [400, "Enter a full web address that starts with http:// or https://."],
   slug_invalid: [400, "Use 1 to 50 letters, digits, - or _. Some words are reserved."],
   slug_taken: [409, "That slug is already taken."],

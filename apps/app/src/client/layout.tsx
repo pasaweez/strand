@@ -1,7 +1,9 @@
 import { useEffect, useRef } from "react";
 import { Outlet, useMatches } from "react-router";
 import { useI18n, type Messages } from "./i18n.tsx";
+import { useWorkspaceOwner } from "./owner.tsx";
 import { AppSidebar } from "@/components/app-sidebar";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { SidebarInset, SidebarProvider, SidebarTrigger, useSidebar } from "@/components/ui/sidebar";
@@ -18,6 +20,7 @@ export interface PageHandle {
  */
 export function AppShell() {
   const { t } = useI18n();
+  const { workspace } = useWorkspaceOwner();
   return (
     <SidebarProvider>
       <Button
@@ -33,6 +36,11 @@ export function AppShell() {
       <SidebarInset id="main" tabIndex={-1}>
         <ShellHeader />
         <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
+          {workspace.status === "suspended" && (
+            <Alert role="status" variant="destructive">
+              {t.shell.suspended}
+            </Alert>
+          )}
           <Outlet />
         </div>
       </SidebarInset>

@@ -158,6 +158,7 @@ function refusalMessage(
   language: Language,
 ): string {
   switch (error?.code) {
+    case "workspace_suspended":
     case "invalid_destination":
     case "slug_taken":
     case "check_unavailable":

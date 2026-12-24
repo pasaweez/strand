@@ -2,7 +2,7 @@ import { and, desc, eq, lt, ne, or } from "drizzle-orm";
 import { writeAuditEntry } from "../audit/index.ts";
 import type { Clock } from "../clock.ts";
 import { db, type Db } from "../db/client.ts";
-import { links, type LinkStatus } from "../db/schema.ts";
+import { links, workspaces, type LinkStatus } from "../db/schema.ts";
 import { checkDestination, type BlockReason } from "../safety/destination.ts";
 import { newWorkspaceRetryAt } from "../safety/new-workspace.ts";
 import type { WebRisk } from "../safety/web-risk.ts";
@@ -44,6 +44,7 @@ export interface Creator {
 }
 
 export type CreateLinkError =
+  | { code: "workspace_suspended" }
   | { code: "invalid_destination" }
   | { code: "slug_invalid"; reason: "format" | "reserved" }
   | { code: "slug_taken" }
@@ -61,12 +62,23 @@ const RANDOM_SLUG_ATTEMPTS = 5;
  * Creates a Link on the Short domain once its destination passes the safety
  * check, so no Link goes live unchecked, and within the New Workspace rate
  * limit. The Link and its audit log entry are written in one `batch()`.
+ * A suspended Workspace creates nothing.
  */
 export async function createLink(
   deps: CreateLinkDeps,
   creator: Creator,
   input: CreateLinkInput,
 ): Promise<CreateLinkResult> {
+  const d = db(deps.d1);
+  // First, so a suspended Workspace always gets the same answer and spends no
+  // Web Risk lookups.
+  const workspace = await d
+    .select({ status: workspaces.status })
+    .from(workspaces)
+    .where(eq(workspaces.id, creator.workspaceId))
+    .get();
+  if (workspace?.status === "suspended") return failure({ code: "workspace_suspended" });
+
   const customSlug = input.slug;
   if (customSlug !== undefined) {
     // Reserved first: some reserved slugs (`favicon.ico`) also fail the pattern.
@@ -77,7 +89,6 @@ export async function createLink(
   const destination = normalizeDestination(input.destination);
   if (!destination) return failure({ code: "invalid_destination" });
 
-  const d = db(deps.d1);
   const now = deps.clock.now();
   // After the input checks, so a bad input isn't told to wait, and before
   // the safety check, so a Workspace over the limit spends no Web Risk lookups.

@@ -2,7 +2,7 @@
 import { eq } from "drizzle-orm";
 import type { Clock } from "../clock.ts";
 import { db } from "../db/client.ts";
-import { links, users, workspaces, type LinkStatus } from "../db/schema.ts";
+import { links, users, workspaces, type LinkStatus, type WorkspaceStatus } from "../db/schema.ts";
 
 export { auditEntries, type AuditEntry } from "../audit/index.ts";
 export { fakeClickWriter, type FakeClickWriter } from "../analytics/fake.ts";
@@ -110,4 +110,13 @@ export async function setLinkDestination(d1: D1Database, linkId: string, destina
 /** Changes a Link's status directly in D1, bypassing the edit and delete flows. */
 export async function setLinkStatus(d1: D1Database, linkId: string, status: LinkStatus) {
   await db(d1).update(links).set({ status }).where(eq(links.id, linkId));
+}
+
+/** Changes a Workspace's status directly in D1. */
+export async function setWorkspaceStatus(
+  d1: D1Database,
+  workspaceId: string,
+  status: WorkspaceStatus,
+) {
+  await db(d1).update(workspaces).set({ status }).where(eq(workspaces.id, workspaceId));
 }
