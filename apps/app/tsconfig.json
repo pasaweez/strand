@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // One program for the client and the Worker, because the client imports
+    // the Worker's route types (hc<AppType>). skipLibCheck (base) hides the
+    // overlap between the DOM and Workers type libraries.
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    // The guardrail tests import the ESLint config and its allowlist (plain JS).
+    "allowJs": true,
+    "types": ["node", "@cloudflare/workers-types", "@cloudflare/vitest-plugin/types", "vite/client"],
+    // "@/" is the dashboard's source only, never src: the Worker lives beside it.
+    "paths": { "@/*": ["./src/client/*"] }
+  },
+  // The config files run in Node; Vite and Vitest check them when loading.
+  "include": ["src", "test"]
+}

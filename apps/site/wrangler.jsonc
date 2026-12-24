@@ -1,0 +1,12 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "strand-site",
+  "compatibility_date": "2026-09-26",
+  // Static assets only: no Worker script, no D1, no bindings of any kind.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+  // The Custom Domain (strand.example) is attached with the
+  // production deploy in specs/launch/issues/01-production-deploy.md, like the other two Workers.
+}

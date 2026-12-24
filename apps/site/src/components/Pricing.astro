@@ -1,0 +1,109 @@
+---
+import { planLimits, planPrice, type Plan } from "@strand/core/plans";
+import { signInUrl } from "../config.ts";
+
+interface Props {
+  /** The pricing page puts the title in its h1; the landing page in an h2. */
+  titleLevel: 1 | 2;
+}
+const { titleLevel } = Astro.props;
+const Title = titleLevel === 1 ? "h1" : "h2";
+const PlanName = titleLevel === 1 ? "h2" : "h3";
+
+function history(days: number): string {
+  return days < 365 ? `${days}-day analytics` : `${days / 365}-year analytics`;
+}
+
+function domains(count: number): string {
+  return `${count} custom domain${count === 1 ? "" : "s"}`;
+}
+
+const NAMES: Record<Plan, string> = { free: "Free", starter: "Starter", pro: "Pro", agency: "Agency" };
+
+// The third line of each card; the first two come from the Plan's limits.
+const EXTRA: Record<Plan, (limits: ReturnType<typeof planLimits>) => string> = {
+  free: (l) => history(l.historyDays),
+  starter: (l) => history(l.historyDays),
+  pro: (l) => `${l.seats} seats, bulk import and export`,
+  agency: (l) => `${l.seats} seats, ${history(l.historyDays)}`,
+};
+
+const plans = (["free", "starter", "pro", "agency"] as const).map((id) => {
+  const limits = planLimits(id);
+  return {
+    id,
+    name: NAMES[id],
+    price: planPrice(id),
+    features: [
+      domains(limits.customDomains),
+      `${limits.trackedClicksPerMonth.toLocaleString("en")} tracked clicks a month`,
+      EXTRA[id](limits),
+    ],
+  };
+});
+---
+<div class="price-head">
+  <p class="label">Pricing in USD</p>
+  <Title id="p-title">Pay for clicks, not for links.</Title>
+  <p>
+    These are the planned plans. Strand is not online yet, and nothing is for sale. Custom domains, QR codes and
+    analytics are not ready yet, so their limits below are not in use.
+  </p>
+  <div class="toggle" role="group" aria-label="Billing period">
+    <button type="button" data-cycle="monthly" aria-pressed="true">Monthly</button>
+    <button type="button" data-cycle="yearly" aria-pressed="false">Yearly · 2 months free</button>
+  </div>
+</div>
+<div class="plans">
+  {
+    plans.map((plan) =>
+      plan.id === "free" ? (
+        <article class="plan hot" data-plan={plan.id}>
+          <div class="plan-top">
+            <PlanName>{plan.name}</PlanName>
+            <span class="tagp">In development</span>
+          </div>
+          <div class="price">
+            <b>${plan.price.monthly}</b>
+            <span>forever</span>
+          </div>
+          <ul>{plan.features.map((feature) => <li>{feature}</li>)}</ul>
+          <a class="pill pill-orange" href={signInUrl}>Start free</a>
+        </article>
+      ) : (
+        <article class="plan" data-plan={plan.id}>
+          <div class="plan-top">
+            <PlanName>{plan.name}</PlanName>
+            <span class="tagp">Planned</span>
+          </div>
+          <div class="price">
+            <b data-m={plan.price.monthly} data-y={plan.price.yearly}>${plan.price.monthly}</b>
+            <span class="per">a month</span>
+          </div>
+          <ul>{plan.features.map((feature) => <li>{feature}</li>)}</ul>
+        </article>
+      ),
+    )
+  }
+</div>
+<p class="price-note">
+  Payments aren't open, and nothing is charged. The promise for later: links keep working if you downgrade or cancel.
+</p>
+
+<script>
+  // Monthly/Yearly switches the shown prices.
+  for (const toggle of document.querySelectorAll<HTMLElement>(".toggle")) {
+    const section = toggle.closest("section")!;
+    const buttons = [...toggle.querySelectorAll<HTMLButtonElement>("button[data-cycle]")];
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        const yearly = button.dataset.cycle === "yearly";
+        for (const b of buttons) b.setAttribute("aria-pressed", String(b === button));
+        for (const amount of section.querySelectorAll<HTMLElement>(".price b[data-m]")) {
+          amount.textContent = `$${yearly ? amount.dataset.y : amount.dataset.m}`;
+        }
+        for (const per of section.querySelectorAll(".price .per")) per.textContent = yearly ? "a year" : "a month";
+      });
+    }
+  }
+</script>

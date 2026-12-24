@@ -1,0 +1,147 @@
+/*
+ * The dashboard's one stylesheet: Tailwind, the Strand theme and base styles.
+ * Decided in docs/adr/0005-tailwind-and-shadcn-for-the-dashboard.md and
+ * docs/adr/0006-dashboard-dark-only-matching-the-landing-page.md.
+ *
+ * avoid-ai-design-ignore-file: SD2
+ * SD2 flags a near-black ground with one vermilion accent. Black with the
+ * #F25C2A orange is Strand's brand, taken from the landing page (ADR 0006),
+ * so the rule is off in this file only.
+ */
+
+@import "tailwindcss";
+
+/* Dark only (ADR 0006): any dark: style a component ships always applies. */
+@custom-variant dark (&);
+
+/*
+ * shadcn's state variants, as shadcn/tailwind.css ships them: without these,
+ * `data-active:` would also match data-active="false".
+ */
+@custom-variant data-open (&:where([data-state="open"]), &:where([data-open]:not([data-open="false"])));
+@custom-variant data-closed (&:where([data-state="closed"]), &:where([data-closed]:not([data-closed="false"])));
+@custom-variant data-checked (&:where([data-state="checked"]), &:where([data-checked]:not([data-checked="false"])));
+@custom-variant data-unchecked (&:where([data-state="unchecked"]), &:where([data-unchecked]:not([data-unchecked="false"])));
+@custom-variant data-selected (&:where([data-selected="true"]));
+@custom-variant data-disabled (&:where([data-disabled="true"]), &:where([data-disabled]:not([data-disabled="false"])));
+@custom-variant data-active (&:where([data-state="active"]), &:where([data-active]:not([data-active="false"])));
+@custom-variant data-horizontal (&:where([data-orientation="horizontal"]));
+@custom-variant data-vertical (&:where([data-orientation="vertical"]));
+
+@theme inline {
+  --font-sans: "IBM Plex Sans Thai", sans-serif;
+  --font-display: "Bricolage Grotesque", "IBM Plex Sans Thai", sans-serif;
+  --font-heading: var(--font-display);
+  --font-mono: "JetBrains Mono", "IBM Plex Sans Thai", monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  /* avoid-ai-design-ignore: C9 (the scanner reads the surface --muted as text; muted text is --muted-foreground, 7.7:1) */
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-hover: var(--brand-hover);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+
+  /* Pills are rounded-full; every other surface has the landing page's 4px. */
+  --radius-xs: var(--radius);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
+
+  /* No shadows: hairlines set surfaces apart. */
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+}
+
+/* The landing page's tokens (apps/site/src/styles/site.css), in hex. */
+:root {
+  color-scheme: dark;
+  --radius: 4px;
+
+  --background: #000000; /* --black */
+  --foreground: #ffffff; /* --white */
+  --card: #0d0e10; /* --panel */
+  --card-foreground: #ffffff;
+  --popover: #0d0e10;
+  --popover-foreground: #ffffff;
+  /* The white pill (.pill-white). */
+  --primary: #ffffff;
+  --primary-foreground: #0c0c0d; /* --ink */
+  --secondary: #151618; /* --graphite */
+  --secondary-foreground: #ffffff;
+  /* A surface, not text: muted text is --muted-foreground. */
+  --muted: #151618;
+  /* 7.7:1 on black. */
+  --muted-foreground: #9a9da4; /* --grey */
+  /* Hover backgrounds for ghost and outline controls. Never orange. */
+  --accent: #26272b;
+  --accent-foreground: #ffffff;
+  /* 6.9:1 on black, 6.3:1 on the panel. Ink text on any fill: white fails AA. */
+  --destructive: #ff5a5f;
+  --destructive-foreground: #0c0c0d;
+  /* The orange pill (.pill-orange) for the page's emphasis action: 5.9:1 with ink. */
+  --brand: #f25c2a;
+  --brand-foreground: #0c0c0d;
+  --brand-hover: #ff7a45;
+  --border: #28292d; /* --line */
+  --input: #3a3c41; /* --line-2 */
+  --ring: #ff7a45; /* --orange-2 */
+  --sidebar: #151618; /* --graphite */
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  /* The dark highlight (.hl), at most once per page. */
+  --highlight: #2b150c;
+  --highlight-foreground: #ffd8c6;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+  body {
+    @apply bg-background font-sans text-base/normal text-foreground;
+  }
+  h1,
+  h2 {
+    @apply font-display tracking-[-0.04em];
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}

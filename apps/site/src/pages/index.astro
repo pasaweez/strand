@@ -1,0 +1,234 @@
+---
+import Logo from "../components/Logo.astro";
+import Pricing from "../components/Pricing.astro";
+import { config, signInUrl } from "../config.ts";
+import Base from "../layouts/Base.astro";
+
+// Bitly figures from bitly.com/pages/pricing, September 2026. Rows: feature, Bitly, Strand.
+const COMPARE = {
+  free: [
+    ["New links", "5 a month", "Unlimited"],
+    ["Your own domain", "From $29 a month", "Planned, not ready yet"],
+    ["Ad page before the redirect", "Yes", "Never"],
+    ["Price", "$0", "$0"],
+  ],
+  paid: [
+    ["Price", "$10 a month (Core)", "$5 a month (Starter, planned)"],
+    ["Analytics history", "30 days", "1 year (planned)"],
+    ["Your own domain", "Not included", "3 domains (planned)"],
+    ["New links", "Limited by plan", "Unlimited"],
+  ],
+};
+---
+<Base
+  title="Strand · Short links you own"
+  description="An open-source link shortener, built in public. Short links work in the code, but nothing is online yet. Custom domains, QR codes and analytics are not ready yet."
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <p class="hero-eyebrow"><Logo size={14} stroke={4} />by pasaweez</p>
+      <h1 id="hero-title">Short links you own. <span>Unlimited links and no ad pages. Custom domains, QR codes and analytics are not ready yet.</span></h1>
+      <form class="shorten" id="shorten" method="get" action={`${config.appOrigin}/new`}>
+        <label for="shorten-url">Paste a long link</label>
+        <div class="shorten-row">
+          <input id="shorten-url" name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://yourshop.co/summer-sale" required />
+          <button class="pill pill-orange" type="submit">Shorten</button>
+        </div>
+        <p class="shorten-note">Free. Sign in with Google to save it. <a href="#pricing">See pricing</a></p>
+      </form>
+      <div class="channels" aria-label="Where Strand links get shared"><b>Built for links shared on</b><span>Instagram</span><span>Facebook</span><span>TikTok</span><span>LINE</span><span>Email</span></div>
+    </div>
+  </section>
+  <section class="sec" id="features" aria-labelledby="f-title">
+    <div class="wrap">
+      <div class="rail">
+        <div class="rail-l"><p class="label">What works, what is next</p><p class="num" aria-hidden="true">01</p></div>
+        <div class="rail-r"><h2 class="two" id="f-title">Short links first. <span>Links and redirects work in the code, and nothing is online yet. Analytics, your own domain, QR codes and the API are planned.</span></h2></div>
+      </div>
+      <div class="feats">
+        <article class="feat">
+          <p><b>Analytics.</b> <span>Not ready yet. Clicks are recorded today; reports by day, country and device are planned.</span></p>
+          <div class="mock" aria-label="Sample chart of clicks by hour over a week">
+            <div class="heat" id="heat"></div>
+            <div class="legend"><span><span class="dot"></span>Clicks by hour</span><span>Planned · sample</span></div>
+          </div>
+        </article>
+        <article class="feat">
+          <p><b>Your domain.</b> <span>Not ready yet. The plan is go.yourshop.co with HTTPS, on the free plan.</span></p>
+          <div class="mock">
+            <div class="mock-row"><span>go.yourshop.co</span><span class="ok"><span class="dot"></span>Connected</span></div>
+            <div class="mock-row"><span class="muted">Setup</span><span>1 DNS record</span></div>
+            <div class="mock-row"><span class="muted">HTTPS</span><span>Automatic</span></div>
+            <div class="mock-row"><span class="muted">Plan</span><span>Free</span></div>
+            <div class="legend"><span>Planned · sample</span></div>
+          </div>
+        </article>
+        <article class="feat">
+          <p><b>Dynamic QR.</b> <span>Not ready yet. The plan is to print a code once and change where it goes later.</span></p>
+          <div class="mock">
+            <div class="qr-wrap"><svg viewBox="-1 -1 27 27" width="78" height="78" shape-rendering="crispEdges" role="img" aria-label="Sample QR code"><path id="qrPath" fill="#0C0C0D" d=""/></svg>
+              <div><div class="strike">/menu-october.pdf</div><div class="ok">/menu-november.pdf</div><div class="muted">same printed code</div></div></div>
+            <div class="mock-row"><span class="muted">Scans this month</span><span>1,146</span></div>
+            <div class="legend"><span>Planned · sample</span></div>
+          </div>
+        </article>
+        <article class="feat">
+          <p><b>Direct redirects.</b> <span>One hop to your page, with nothing in between.</span></p>
+          <div class="mock log" aria-label="Sample list of links and where they were opened">
+            <div><b>&rarr;</b><span>/sale</span><span class="muted">Bangkok</span></div>
+            <div><b>&rarr;</b><span>/menu</span><span class="muted">Chiang Mai</span></div>
+            <div><b>&rarr;</b><span>/sale</span><span class="muted">Singapore</span></div>
+            <div><b>&rarr;</b><span>/ig</span><span class="muted">Tokyo</span></div>
+            <div><b>&rarr;</b><span>/line-oa</span><span class="muted">Bangkok</span></div>
+            <div class="legend" style="border:0"><span>Where links open · sample</span></div>
+          </div>
+        </article>
+        <article class="feat">
+          <p><b>API and MCP.</b> <span>Not ready yet. An API and MCP are planned, on every plan.</span></p>
+          <div class="mock">
+            <span class="api-chip"><b>POST</b>/v1/links</span>
+<pre class="json" set:text={'{ "url": "https://yourshop.co/summer-set",\n  "domain": "go.yourshop.co" }'}></pre>
+            <div class="mock-row"><span class="muted">201</span><span class="ok">go.yourshop.co/k7Qm</span></div>
+            <div class="legend"><span>Planned · sample</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="switch" aria-labelledby="s-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="rail">
+        <div class="rail-l"><p class="label">Your links stay yours</p><p class="num" aria-hidden="true">02</p></div>
+        <div class="rail-r">
+          <h2 class="two" id="s-title">Your links never get held hostage. <span>The promise: links keep working, whatever plan you are on.</span></h2>
+          <div class="switch-grid">
+            <div class="points">
+              <div><h3>No ad pages</h3><p>Customers go straight to your page, on every plan.</p></div>
+              <div><h3>Unlimited links</h3><p>No monthly cap on new links. New accounts only have a speed limit, to keep out abuse.</p></div>
+              <div><h3>Bitly import, not ready yet</h3><p>The plan is to bring your Bitly links over and keep the same paths on your domain.</p></div>
+            </div>
+            <div class="window" aria-label="Sample Bitly import">
+              <div class="window-bar"><span>Import from Bitly</span><span class="muted">Not ready yet</span></div>
+              <div class="window-body">
+                <div style="display:flex;justify-content:space-between"><span>1,284 links found</span><span class="ok">Done</span></div>
+                <div class="bar"><i></i></div>
+                <table class="map">
+                  <tr><td>bit.ly/yourshop-sale</td><td>go.yourshop.co/yourshop-sale</td></tr>
+                  <tr><td>bit.ly/menu-nov</td><td>go.yourshop.co/menu-nov</td></tr>
+                  <tr><td>bit.ly/line-oa</td><td>go.yourshop.co/line-oa</td></tr>
+                </table>
+                <div style="display:flex;justify-content:space-between"><span>Slugs kept</span><span>1,284 of 1,284</span></div>
+                <span class="sample">Idea for the importer · sample data</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="a-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="rail">
+        <div class="rail-l"><p class="label">Who it's being built for</p><p class="num" aria-hidden="true">03</p></div>
+        <div class="rail-r">
+          <h2 class="two" id="a-title">From one shop to fifty clients. <span>These are the people Strand is planned around.</span></h2>
+          <div class="aud">
+            <div class="aud-item">
+              <p class="hl"><span>For shops that</span><br><span>sell on social</span></p>
+              <p class="hl-cap">Planned: print one QR code, then change the menu or the promo every month.</p>
+              <div class="fact"><b>$0</b><span>Unlimited links on the free plan. Your own domain is planned.</span></div>
+            </div>
+            <div class="aud-item">
+              <p class="hl"><span>For agencies with</span><br><span>many clients</span></p>
+              <p class="hl-cap">Planned: one workspace, a domain per client.</p>
+              <div class="fact fact-r"><b>50</b><span>Custom domains and 10 seats planned for the Agency plan, $45 a month.</span></div>
+            </div>
+            <div class="aud-item">
+              <p class="hl"><span>For developers</span><br><span>and their apps</span></p>
+              <p class="hl-cap">Planned: create and read links from your own code or your AI assistant.</p>
+              <div class="fact"><b>API</b><span>REST API and MCP on every plan. Not ready yet.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec cream" aria-labelledby="c-title">
+    <div class="wrap">
+      <h2 class="statement" id="c-title">Links outlive campaigns. So Strand starts with the basics: <span class="mk">no ad pages,</span> <span class="mk">no monthly link cap,</span> and <span class="mk">a safety check on every new link.</span></h2>
+      <div class="hr"></div>
+      <div class="rail">
+        <div class="tabs-v" role="tablist" aria-label="How Strand works">
+          <button role="tab" id="t1" aria-selected="true" aria-controls="tp" data-copy="0">Direct redirects</button>
+          <button role="tab" id="t2" aria-selected="false" aria-controls="tp" data-copy="1" tabindex="-1">Links that last</button>
+          <button role="tab" id="t3" aria-selected="false" aria-controls="tp" data-copy="2" tabindex="-1">Private clicks</button>
+        </div>
+        <p class="tab-copy" id="tp" role="tabpanel" aria-labelledby="t1">A click goes <b>straight to your page</b>. There is never an ad or a waiting page in between.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec graphite" id="compare" aria-labelledby="cmp-title">
+    <div class="wrap">
+      <div class="rail">
+        <div class="rail-l"><p class="label">Compare</p><p class="num" aria-hidden="true" style="color:#222326">04</p></div>
+        <div class="rail-r">
+          <h2 class="two" id="cmp-title">Same links. Fewer limits. <span>Here is how Strand is meant to compare with Bitly.</span></h2>
+          <div style="display:flex;flex-direction:column;gap:18px">
+            <div class="seg" role="tablist" aria-label="Plan to compare">
+              <button role="tab" id="cmpFree" aria-selected="true" aria-controls="cmpBody">Free plan</button>
+              <button role="tab" id="cmpPaid" aria-selected="false" aria-controls="cmpBody" tabindex="-1">Cheapest paid plan</button>
+            </div>
+            <div class="cmp-wrap">
+              <table class="cmp">
+                <thead><tr><th scope="col">Feature</th><th scope="col">Bitly</th><th scope="col">Strand</th></tr></thead>
+                <tbody id="cmpBody" role="tabpanel" aria-labelledby="cmpFree" data-rows={JSON.stringify(COMPARE)}>
+                  {COMPARE.free.map(([feature, them, us]) => <tr><th scope="row">{feature}</th><td class="them">{them}</td><td class="us">{us}</td></tr>)}
+                </tbody>
+              </table>
+            </div>
+            <p class="src">Bitly figures from bitly.com/pages/pricing, September 2026.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:28px">
+            <h2 class="two">Built in public by pasaweez. <span>The code, the decisions and the open work are all on GitHub.</span></h2>
+            <div class="cols">
+              <div class="col" style="border-left:0;padding-left:0"><p>Strand is open source under the MIT license.</p><b><Logo size={44} stroke={3} />MIT</b></div>
+              <div class="col"><p>No ad pages on any plan, including free.</p><b>0 ads</b></div>
+              <div class="col"><p>Unlimited links on every plan.</p><b>∞</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec cream" id="pricing" aria-labelledby="p-title">
+    <div class="wrap">
+      <Pricing titleLevel={2} />
+    </div>
+  </section>
+  <section class="final" id="start" aria-labelledby="final-title">
+    <canvas id="finalCanvas" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h2 id="final-title">Short links you own.</h2>
+      <div class="final-row">
+        <p class="two">Not online yet. <span>Strand is being built in the open.</span></p>
+        <div class="signup">
+          <a class="pill pill-white" href={signInUrl}>
+            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.2 0-11.5-4.2-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>
+            Continue with Google
+          </a>
+          <a class="pill pill-line" href="#pricing">See pricing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import "../scripts/landing.ts";
+</script>

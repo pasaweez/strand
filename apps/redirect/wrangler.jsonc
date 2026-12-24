@@ -1,0 +1,30 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "strand-redirect",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-26",
+  "compatibility_flags": ["nodejs_compat"],
+  // The Redirect Worker has no service bindings and calls no outside service.
+  "vars": {
+    // Placeholder until the Short domain is bought (specs/launch/issues/01-production-deploy.md).
+    "SHORT_DOMAIN": "short-domain.invalid",
+    "SITE_URL": "https://strand.example",
+    // Only linked to from pages (the report page); never called.
+    "APP_URL": "https://app.strand.example"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "strand",
+      // Placeholder until the production database exists (specs/launch/issues/01-production-deploy.md).
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "../../packages/core/migrations"
+    }
+  ],
+  "analytics_engine_datasets": [
+    {
+      "binding": "CLICKS",
+      "dataset": "strand_clicks"
+    }
+  ]
+}

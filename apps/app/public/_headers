@@ -1,0 +1,3 @@
+# Static assets are served without the Worker, so they get noindex here.
+/*
+  X-Robots-Tag: noindex

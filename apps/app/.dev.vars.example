@@ -1,0 +1,10 @@
+# Copy to .dev.vars (git-ignored) for `pnpm dev`. Never commit real secrets.
+SESSION_SECRET=any-long-random-string-for-local-dev
+# A Google OAuth client with http://localhost:5173/auth/google/callback as a redirect URI.
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+# Turnstile's documented test secret: every token passes.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+# A Google Cloud API key with the Web Risk API enabled. Without one, every
+# new Link fails its safety check ("try again shortly").
+WEB_RISK_API_KEY=

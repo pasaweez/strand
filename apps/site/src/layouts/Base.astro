@@ -1,0 +1,59 @@
+---
+import Logo from "../components/Logo.astro";
+import { signInUrl } from "../config.ts";
+import "../styles/site.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+  </head>
+  <body>
+    <a class="topbar" id="status" href="https://github.com/pasaweez/strand">Strand is in development. Custom domains, QR codes and analytics are not ready yet. Follow the work on GitHub &rarr;</a>
+    <header class="nav">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label="Strand home"><Logo size={24} />Strand</a>
+        <nav class="nav-links" aria-label="Main">
+          <a href="/#features">Features</a>
+          <a href="/#switch">Why switch</a>
+          <a href="/#compare">Compare</a>
+          <a href="/pricing/">Pricing</a>
+        </nav>
+        <div class="nav-cta">
+          <a class="pill pill-line" href={signInUrl}>Log in</a>
+          <a class="pill pill-white" href={signInUrl}>Start free</a>
+        </div>
+      </div>
+    </header>
+    <main id="top">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <div><a class="brand" href="/"><Logo size={22} />Strand</a></div>
+          <div><h2 class="foot-h">Product</h2><a href="/#features">Features</a><a href="/#switch">Why switch</a><a href="/#compare">Compare</a><a href="/pricing/">Pricing</a></div>
+          <div><h2 class="foot-h">Project</h2><span>by pasaweez</span><a href="https://github.com/pasaweez/strand">Source code</a></div>
+          <div><h2 class="foot-h">Legal</h2><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+        </div>
+        <div class="foot-bottom"><span>No ad pages, on any plan.</span><span>&copy; 2026 pasaweez</span></div>
+      </div>
+    </footer>
+  </body>
+</html>

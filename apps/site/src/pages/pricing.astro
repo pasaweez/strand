@@ -1,0 +1,14 @@
+---
+import Pricing from "../components/Pricing.astro";
+import Base from "../layouts/Base.astro";
+---
+<Base
+  title="Pricing · Strand"
+  description="The planned Strand plans. Nothing is online yet; custom domains, QR codes and analytics are not ready yet."
+>
+  <section class="sec cream price-page" id="pricing" aria-labelledby="p-title">
+    <div class="wrap">
+      <Pricing titleLevel={1} />
+    </div>
+  </section>
+</Base>

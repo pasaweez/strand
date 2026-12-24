@@ -1,0 +1,28 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "tasks": {
+    // Internal packages ship TypeScript source with no build step, so nothing
+    // links an app's tasks to its dependencies' files. This task matches no
+    // script; it only makes a change in packages/core invalidate the caches of
+    // the apps that depend on it.
+    "transit": {
+      "dependsOn": ["^transit"]
+    },
+    "typecheck": {
+      "dependsOn": ["transit"]
+    },
+    "test": {
+      "dependsOn": ["transit"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    // No dependsOn, so `turbo run deploy` does not run tests first. Deploy
+    // only through CI; see docs/adr/0004-turborepo-task-runner.md.
+    "deploy": {
+      "cache": false,
+      "passThroughEnv": ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID"]
+    }
+  }
+}

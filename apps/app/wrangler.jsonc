@@ -1,0 +1,34 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "strand-app",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-09-26",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    // The dashboard is a single-page app: unknown paths get index.html.
+    "not_found_handling": "single-page-application",
+    // Only these reach the Worker before the static assets. `/auth` itself is
+    // the client's sign-in page; `/auth/...` is the Worker's sign-in flow.
+    "run_worker_first": ["/api/*", "/auth/*"]
+  },
+  // Secrets, set with `wrangler secret put` (locally in .dev.vars):
+  // SESSION_SECRET, GOOGLE_CLIENT_SECRET, TURNSTILE_SECRET, WEB_RISK_API_KEY.
+  "vars": {
+    // New Links go on this host. Placeholder until the Short domain is bought
+    // (specs/launch/issues/01-production-deploy.md); keep it the same as the Redirect Worker's.
+    "SHORT_DOMAIN": "short-domain.invalid",
+    // Destinations on these hosts, or under them, are refused before Web Risk.
+    "BLOCKED_HOSTS": [],
+    // Placeholder until the Google OAuth client exists (specs/launch/issues/01-production-deploy.md).
+    "GOOGLE_CLIENT_ID": "placeholder.apps.googleusercontent.com"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "strand",
+      // Placeholder until the production database exists (specs/launch/issues/01-production-deploy.md).
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "../../packages/core/migrations"
+    }
+  ]
+}

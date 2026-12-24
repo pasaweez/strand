@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "preserve",
+    "types": ["astro/client"]
+  },
+  "include": [".astro/types.d.ts", "src", "test", "astro.config.ts", "vitest.config.ts"],
+  "exclude": ["dist"]
+}
