@@ -43,6 +43,28 @@ describe("the dashboard of a new Workspace", () => {
     expect(await screen.findByText("Pro plan")).toBeTruthy();
   });
 
+  it.each(["/", "/new", "/profile"])("says on %s that a suspended Workspace is suspended", async (path) => {
+    server.use(
+      http.get("*/api/me", () =>
+        HttpResponse.json({
+          ...sampleOwner,
+          workspace: { ...sampleOwner.workspace, status: "suspended" },
+        }),
+      ),
+    );
+
+    renderApp(path);
+
+    expect(await screen.findByText(/This Workspace is suspended/)).toBeTruthy();
+  });
+
+  it("shows no suspension notice for an active Workspace", async () => {
+    renderApp("/");
+
+    await screen.findByText("Khao Hom Shop");
+    expect(screen.queryByText(/suspended/)).toBeNull();
+  });
+
   it("offers a retry when the Workspace can't be loaded", async () => {
     server.use(http.get("*/api/me", () => HttpResponse.json({}, { status: 500 }), { once: true }));
     const app = renderApp("/");

@@ -1,12 +1,13 @@
-# Fault: a suspended Workspace can still create Links
+# Fault: suspending a Workspace leaves its Links live
 
-`workspaces.status` can be `suspended`, but nothing reads it. `createLink` in `packages/core/src/links/index.ts` and `requireSession` in `apps/app/src/worker/session.ts` both skip it.
+A suspended Workspace can sign in and sees a notice, but it can't create Links. Its existing Links still redirect, because the redirect reads only the Link's status.
+
+Nothing in the code suspends a Workspace yet. A maintainer can only change `workspaces.status` in the D1 console, and must change the Links there too.
 
 ## Done when
 
-- [ ] A suspended Workspace can sign in and sees a notice, but every write returns `workspace_suspended`.
 - [ ] Suspending a Workspace suspends its active Links in the same `batch()`, with audit entries.
-- [ ] Tests cover both.
+- [ ] A test covers it.
 
 ## Blocked by
 

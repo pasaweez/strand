@@ -66,6 +66,7 @@ describe("Create Link", () => {
     ],
     [400, { code: "slug_invalid", reason: "format" }, "Use 1 to 50 letters, numbers, hyphens (-) or underscores (_)."],
     [400, { code: "slug_invalid", reason: "reserved" }, "That back-half is reserved. Please choose another."],
+    [403, { code: "workspace_suspended" }, "This Workspace is suspended, so it can't create links."],
     [409, { code: "slug_taken" }, "That back-half is already taken. Please choose another."],
     [
       422,

@@ -58,7 +58,7 @@ sequenceDiagram
 ## Create a Link
 
 1. The client sends a destination and an optional slug.
-2. Core checks the slug and the address, then the New Workspace rate limit, then whether a custom slug is taken.
+2. Core refuses a suspended Workspace. Then it checks the slug and the address, then the New Workspace rate limit, then whether a custom slug is taken.
 3. Core checks its own blocklist, then looks for a verdict from the last 7 days. If there is none, it asks Google Web Risk.
 4. If Web Risk cannot answer, the Link is refused with "try again".
 5. The Link and its audit entry are written in one `batch()`. A unique index on host and slug settles a race.
