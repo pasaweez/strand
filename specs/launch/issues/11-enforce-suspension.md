@@ -7,7 +7,8 @@ Nothing in the code suspends a Workspace yet. A maintainer can only change `work
 ## Done when
 
 - [ ] Suspending a Workspace suspends its active Links in the same `batch()`, with audit entries.
-- [ ] A test covers it.
+- [ ] A Link that is being created during the suspension does not stay active. `createLink` reads the status before the safety check and does not read it again.
+- [ ] Tests cover both.
 
 ## Blocked by
 
