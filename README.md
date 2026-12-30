@@ -4,6 +4,10 @@ A link shortener, built in public by [pasaweez](https://github.com/pasaweez). Sh
 
 Status: in development, not deployed. **Custom domains, QR codes and analytics are not ready yet.**
 
+<p align="center"><img src="docs/showcase/create-link.gif" width="800" alt="The dashboard: open Create link, enter a destination and a back-half, create the link, then see it at the top of the link list."></p>
+
+<p align="center">Recorded on a local computer with sample data; the sign-in session and the safety check answer were faked.</p>
+
 ## What works
 
 | Feature | State |
